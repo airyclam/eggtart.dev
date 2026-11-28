@@ -9,8 +9,8 @@ interface PixelCarouselProps {
 const DEFAULT_PAGES: CarouselPage[] = [
     { title: "Writings", url: "/writings/" },
     { title: "Projects", url: "/projects/" },
+    { title: "Reading List", url: "/reading-list/" },
     { title: "About Me", url: "/about/" },
-    { title: "Book List", url: "/contact/" },
 ]
 
 const CANVAS_WIDTH = 320
