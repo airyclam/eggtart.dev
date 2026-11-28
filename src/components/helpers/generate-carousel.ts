@@ -210,6 +210,7 @@ export const useCarousel = ({
         }
 
         const onKeyDown = (event: KeyboardEvent) => {
+            if (animating || dragging) return
             if (event.key === "ArrowRight") {
                 event.preventDefault()
                 moveCarousel(1)
