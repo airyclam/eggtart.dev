@@ -4,6 +4,7 @@
     /* Layout */
     --sidenav-width: 220px;
     --maxWidth-wide: 1100px;
+    --size-icon: 1.25rem;
 
     /* Spacing scale */
     --spacing-0: 0;
@@ -269,6 +270,8 @@ a:focus {
 /* Sidebar */
 
 .sidenav {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
     padding: var(--spacing-10) var(--spacing-5);
     background-color: var(--color-surface);
@@ -291,6 +294,87 @@ a:focus {
 .sidenav a:hover {
     background-color: var(--color-surface-hover);
     color: var(--color-heading);
+}
+
+/* The link for the current page (Gatsby Link's activeClassName) */
+.sidenav a.active {
+    font-weight: var(--fontWeight-bold);
+    color: var(--color-heading);
+}
+
+/* Plain-link sections (site name at the top, social links at the bottom):
+   ordinary underlined links, not nav buttons */
+.sidenav-section {
+    padding: var(--spacing-0) var(--spacing-3);
+}
+
+.sidenav .sidenav-section a {
+    display: inline;
+    padding: var(--spacing-0);
+    margin: var(--spacing-0);
+    color: var(--color-text);
+    text-decoration: underline;
+}
+
+.sidenav .sidenav-section a:hover,
+.sidenav .sidenav-section a:focus {
+    background-color: transparent;
+    text-decoration: none;
+}
+
+/* Push the social logos to the bottom of the sidebar */
+.sidenav-footer {
+    margin-top: auto;
+}
+
+/* Social logos in a row */
+.sidenav-social {
+    display: flex;
+    gap: var(--spacing-4);
+}
+
+.sidenav .sidenav-social a {
+    display: flex;
+    color: var(--color-text-light);
+    transition: color var(--transition);
+}
+
+.sidenav .sidenav-social a:hover,
+.sidenav .sidenav-social a:focus {
+    color: var(--color-heading);
+}
+
+.sidenav-social svg {
+    width: var(--size-icon);
+    height: var(--size-icon);
+}
+
+/* Short bio above the links, lined up with the link text */
+.sidenav-bio {
+    padding: var(--spacing-0) var(--spacing-3);
+}
+
+.sidenav-bio p {
+    margin: var(--spacing-0);
+}
+
+.sidenav-bio-name {
+    font-family: var(--font-heading);
+    font-weight: var(--fontWeight-bold);
+    font-size: var(--fontSize-2);
+    color: var(--color-heading);
+}
+
+.sidenav-bio-summary {
+    margin-top: var(--spacing-2);
+    font-size: var(--fontSize-0);
+    line-height: var(--lineHeight-relaxed);
+    color: var(--color-text-light);
+}
+
+.sidenav-divider {
+    background: var(--color-surface-hover);
+    margin: var(--spacing-5) var(--spacing-3);
 }
 
 /* Blog post (src/templates/blog-post.js) */
@@ -539,6 +623,7 @@ a:focus {
 
     .sidenav {
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         gap: var(--spacing-1);
         min-height: 0;
@@ -548,6 +633,13 @@ a:focus {
 
     .sidenav a {
         margin-bottom: 0;
+    }
+
+    /* No room for the bio or social links in the horizontal bar */
+    .sidenav-bio,
+    .sidenav-divider,
+    .sidenav-footer {
+        display: none;
     }
 
     .main-content {
