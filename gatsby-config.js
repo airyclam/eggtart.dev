@@ -4,22 +4,27 @@
  * See: https://www.gatsbyjs.com/docs/reference/config-files/gatsby-config/
  */
 
+// Single source for the site's title, description, author and social links.
+// Components read it through useSiteMetadata (src/components/helpers).
+const siteMetadata = {
+    title: `Lam's Kitchen`,
+    author: {
+        name: `Eric Lam`,
+        summary: `A curious generalist that likes to fiddle with things.`,
+    },
+    description: `Welcome to my little dim sum restaurant. Pull up a chair, give the table a spin and pick whatever looks good.`,
+    siteUrl: `https://eggtart.dev`,
+    social: {
+        linkedin: `https://www.linkedin.com/in/lameric/`,
+        github: `https://github.com/airyclam`,
+    },
+}
+
 /**
  * @type {import('gatsby').GatsbyConfig}
  */
 module.exports = {
-    siteMetadata: {
-        title: `Gatsby Starter Blog`,
-        author: {
-            name: `Kyle Mathews`,
-            summary: `who lives and works in San Francisco building useful things.`,
-        },
-        description: `A starter blog demonstrating what Gatsby can do.`,
-        siteUrl: `https://gatsbystarterblogsource.gatsbyjs.io/`,
-        social: {
-            twitter: `kylemathews`,
-        },
-    },
+    siteMetadata,
     plugins: [
         `gatsby-plugin-image`,
         {
@@ -108,7 +113,7 @@ module.exports = {
               }
             }`,
                         output: "/rss.xml",
-                        title: "Gatsby Starter Blog RSS Feed",
+                        title: `${siteMetadata.title} RSS Feed`,
                     },
                 ],
             },
@@ -116,8 +121,8 @@ module.exports = {
         {
             resolve: `gatsby-plugin-manifest`,
             options: {
-                name: `Gatsby Starter Blog`,
-                short_name: `Gatsby`,
+                name: siteMetadata.title,
+                short_name: siteMetadata.title,
                 start_url: `/`,
                 background_color: `#ffffff`,
                 // This will impact how browsers show your PWA/website

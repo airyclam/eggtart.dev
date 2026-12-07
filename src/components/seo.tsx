@@ -1,53 +1,30 @@
 /**
- * SEO component that queries for data with
- * Gatsby's useStaticQuery React hook
- *
- * See: https://www.gatsbyjs.com/docs/how-to/querying-data/use-static-query/
+ * Page <head> tags, defaulting to the title and description in siteMetadata
  */
 
 import * as React from "react"
-import { useStaticQuery, graphql } from "gatsby"
+import { useSiteMetadata } from "./helpers/use-site-metadata"
 
 type SeoProps = {
-    title: string
+    // Omit on the homepage, where the tab shows just the site title
+    title?: string
     description?: string
     children?: React.ReactNode // Or React.ReactNode for broader compatibility
 }
 
 const Seo = ({ title, description, children }: SeoProps) => {
-    const { site } = useStaticQuery(
-        graphql`
-            query {
-                site {
-                    siteMetadata {
-                        title
-                        description
-                        social {
-                            twitter
-                        }
-                    }
-                }
-            }
-        `
-    )
+    const site = useSiteMetadata()
 
-    const metaDescription = description || site.siteMetadata.description
-    const defaultTitle = site.siteMetadata?.title
+    const pageTitle = title ? `${title} | ${site.title}` : site.title
+    const metaDescription = description || site.description
 
     return (
         <>
-            <title>{defaultTitle ? `${title} | ${defaultTitle}` : title}</title>
+            <title>{pageTitle}</title>
             <meta name="description" content={metaDescription} />
-            <meta property="og:title" content={title} />
+            <meta property="og:title" content={title || site.title} />
             <meta property="og:description" content={metaDescription} />
             <meta property="og:type" content="website" />
-            <meta name="twitter:card" content="summary" />
-            <meta
-                name="twitter:creator"
-                content={site.siteMetadata?.social?.twitter || ``}
-            />
-            <meta name="twitter:title" content={title} />
-            <meta name="twitter:description" content={metaDescription} />
             {children}
         </>
     )

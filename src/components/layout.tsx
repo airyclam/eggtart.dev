@@ -6,9 +6,8 @@ interface LayoutProps {
     location: {
         pathname: string
     }
-    title: string
+    title?: string
     children: React.ReactNode
-    showNav?: boolean
 }
 
 const Layout = ({ location, children }: LayoutProps) => {

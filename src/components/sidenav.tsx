@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Link } from "gatsby"
-import { FaGithub, FaLinkedin } from "react-icons/fa6"
+import { useSiteMetadata } from "./helpers/use-site-metadata"
 
 const NAV_LINKS = [
     { to: "/writings/", label: "Writing" },
@@ -9,16 +9,9 @@ const NAV_LINKS = [
     { to: "/about/", label: "About" },
 ]
 
-const SOCIAL_LINKS = [
-    {
-        href: "https://www.linkedin.com/in/lameric/",
-        label: "LinkedIn",
-        Icon: FaLinkedin,
-    },
-    { href: "https://github.com/airyclam", label: "GitHub", Icon: FaGithub },
-]
-
 const SideNav = () => {
+    const { author, socialLinks } = useSiteMetadata()
+
     return (
         <div id="mySidenav" className="sidenav">
             <div className="sidenav-section">
@@ -26,10 +19,8 @@ const SideNav = () => {
             </div>
             <hr className="sidenav-divider" />
             <div className="sidenav-bio">
-                <p className="sidenav-bio-name">Eric Lam</p>
-                <p className="sidenav-bio-summary">
-                    A curious generalist that likes to fiddle with things.
-                </p>
+                <p className="sidenav-bio-name">{author.name}</p>
+                <p className="sidenav-bio-summary">{author.summary}</p>
             </div>
             <hr className="sidenav-divider" />
             {NAV_LINKS.map(({ to, label }) => (
@@ -40,7 +31,7 @@ const SideNav = () => {
             <div className="sidenav-footer">
                 <hr className="sidenav-divider" />
                 <div className="sidenav-section sidenav-social">
-                    {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                    {socialLinks.map(({ href, label, Icon }) => (
                         <a
                             key={href}
                             href={href}

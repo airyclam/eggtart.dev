@@ -3,6 +3,7 @@
 :root {
     /* Layout */
     --sidenav-width: 220px;
+    --home-intro-width: 18rem;
     --maxWidth-wide: 1100px;
     --size-icon: 1.25rem;
 
@@ -379,22 +380,6 @@ a:focus {
 
 /* Blog post (src/templates/blog-post.js) */
 
-.bio {
-    display: flex;
-    margin-bottom: var(--spacing-16);
-}
-
-.bio p {
-    margin-bottom: var(--spacing-0);
-}
-
-.bio-avatar {
-    margin-right: var(--spacing-4);
-    margin-bottom: var(--spacing-0);
-    min-width: 50px;
-    border-radius: 100%;
-}
-
 .blog-post header h1 {
     margin: var(--spacing-0) var(--spacing-0) var(--spacing-4) var(--spacing-0);
 }
@@ -411,6 +396,69 @@ a:focus {
 /* Code blocks (class added by gatsby-remark-prismjs) */
 .gatsby-highlight {
     margin-bottom: var(--spacing-8);
+}
+
+/* Homepage: welcome intro beside the carousel */
+
+.home-layout {
+    display: grid;
+    grid-template-columns: var(--home-intro-width) minmax(0, 1fr);
+    gap: var(--spacing-10);
+    align-items: center;
+    max-width: var(--maxWidth-wide);
+    margin: 0 auto;
+}
+
+.home-intro h1 {
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-4);
+    font-size: var(--fontSize-5);
+}
+
+.home-intro-welcome {
+    margin-bottom: var(--spacing-0);
+}
+
+.home-intro-divider {
+    background: var(--color-surface-hover);
+    margin: var(--spacing-6) var(--spacing-0);
+}
+
+.home-intro-bio p {
+    margin: var(--spacing-0);
+}
+
+.home-intro-bio-name {
+    font-family: var(--font-heading);
+    font-weight: var(--fontWeight-bold);
+    color: var(--color-heading);
+}
+
+.home-intro-bio-summary {
+    margin-top: var(--spacing-1);
+    font-size: var(--fontSize-0);
+    color: var(--color-text-light);
+}
+
+.home-intro-social {
+    display: flex;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-3);
+}
+
+.home-intro-social a {
+    display: flex;
+    color: var(--color-text-light);
+    transition: color var(--transition);
+}
+
+.home-intro-social a:hover,
+.home-intro-social a:focus {
+    color: var(--color-heading);
+}
+
+.home-intro-social svg {
+    width: var(--size-icon);
+    height: var(--size-icon);
 }
 
 /* Pixel carousel (homepage) */
@@ -612,6 +660,14 @@ a:focus {
 @media (max-width: 900px) {
     .book-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 52rem) {
+    /* Stack the homepage intro above the carousel */
+    .home-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-6);
     }
 }
 

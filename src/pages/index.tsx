@@ -3,14 +3,16 @@ import * as React from "react"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import PixelCarousel from "../components/pixel-carousel"
+import HomeIntro from "../components/home-intro"
 import { PageProps } from "gatsby"
 
 const LandingPage = ({ location }: PageProps) => {
-    const header = `Welcome to Lam's Kitchen`
-
     return (
-        <Layout location={location} title={header}>
-            <PixelCarousel />
+        <Layout location={location}>
+            <div className="home-layout">
+                <HomeIntro />
+                <PixelCarousel />
+            </div>
         </Layout>
     )
 }
@@ -22,4 +24,4 @@ export default LandingPage
  *
  * See: https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
  */
-export const Head = () => <Seo title="All posts" />
+export const Head = () => <Seo />
