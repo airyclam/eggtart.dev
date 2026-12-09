@@ -15,7 +15,10 @@ const SideNav = () => {
     return (
         <div id="mySidenav" className="sidenav">
             <div className="sidenav-section">
-                <Link to="/">eggtart.dev</Link>
+                <Link to="/" className="sidenav-home">
+                    <img src="/eggtart.png" alt="" className="sidenav-logo" />
+                    eggtart.dev
+                </Link>
             </div>
             <hr className="sidenav-divider" />
             <div className="sidenav-bio">

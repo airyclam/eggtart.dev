@@ -6,6 +6,7 @@
     --home-intro-width: 18rem;
     --maxWidth-wide: 1100px;
     --size-icon: 1.25rem;
+    --size-logo: 1.75rem;
 
     /* Spacing scale */
     --spacing-0: 0;
@@ -321,6 +322,20 @@ a:focus {
 .sidenav .sidenav-section a:focus {
     background-color: transparent;
     text-decoration: none;
+}
+
+/* Site name with the eggtart icon beside it */
+.sidenav .sidenav-section a.sidenav-home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.sidenav-logo {
+    width: var(--size-logo);
+    height: var(--size-logo);
+    margin: var(--spacing-0);
+    image-rendering: pixelated;
 }
 
 /* Push the social logos to the bottom of the sidebar */

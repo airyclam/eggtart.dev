@@ -2,11 +2,11 @@ import * as React from "react"
 import { useSiteMetadata } from "./helpers/use-site-metadata"
 
 const HomeIntro = () => {
-    const { title, description, author, socialLinks } = useSiteMetadata()
+    const { description, author, socialLinks } = useSiteMetadata()
 
     return (
         <aside className="home-intro">
-            <h1>{title}</h1>
+            <h1>Lam's Kitchen</h1>
             <p className="home-intro-welcome">{description}</p>
 
             <hr className="home-intro-divider" />

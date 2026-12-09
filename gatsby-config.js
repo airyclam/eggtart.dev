@@ -7,7 +7,7 @@
 // Single source for the site's title, description, author and social links.
 // Components read it through useSiteMetadata (src/components/helpers).
 const siteMetadata = {
-    title: `Lam's Kitchen`,
+    title: `eggtart.dev`,
     author: {
         name: `Eric Lam`,
         summary: `A curious generalist that likes to fiddle with things.`,
@@ -32,13 +32,6 @@ module.exports = {
             options: {
                 path: `${__dirname}/content/writings`,
                 name: `writings`,
-            },
-        },
-        {
-            resolve: `gatsby-source-filesystem`,
-            options: {
-                name: `images`,
-                path: `${__dirname}/src/images`,
             },
         },
         {
@@ -129,7 +122,7 @@ module.exports = {
                 // https://css-tricks.com/meta-theme-color-and-trickery/
                 // theme_color: `#663399`,
                 display: `minimal-ui`,
-                icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+                icon: `static/eggtart.png`, // This path is relative to the root of the site.
             },
         },
     ],
