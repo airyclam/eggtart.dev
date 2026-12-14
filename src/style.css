@@ -7,6 +7,10 @@
     --maxWidth-wide: 1100px;
     --size-icon: 1.25rem;
     --size-logo: 1.75rem;
+    /* In em so it scales with the text around it */
+    --size-icon-inline: 0.75em;
+    /* "Opens in a new tab" icon, used as a mask on post links */
+    --icon-external-link: url("/icons/external-link.svg");
 
     /* Spacing scale */
     --spacing-0: 0;
@@ -177,7 +181,7 @@ ul,
 ol {
     margin-left: var(--spacing-0);
     margin-right: var(--spacing-0);
-    padding: var(--spacing-0);
+    padding: var(--spacing-0) var(--spacing-0) var(--spacing-0) var(--spacing-6);
     margin-bottom: var(--spacing-8);
     list-style-position: outside;
     list-style-image: none;
@@ -217,11 +221,6 @@ blockquote > :last-child {
     margin-bottom: var(--spacing-0);
 }
 
-blockquote > ul,
-blockquote > ol {
-    list-style-position: inside;
-}
-
 table {
     width: 100%;
     margin-bottom: var(--spacing-8);
@@ -242,6 +241,21 @@ a {
 a:hover,
 a:focus {
     text-decoration: none;
+}
+
+/* Post links to other sites open in a new tab (target set by
+   plugins/gatsby-remark-external-links); mark them with an icon. The icon is
+   a mask filled with currentColor, so it matches the link colour. */
+.blog-post a[target="_blank"]::after {
+    content: "";
+    /* Read out by screen readers; browsers without alt text keep the line above */
+    content: "" / " (opens in a new tab)";
+    display: inline-block;
+    width: var(--size-icon-inline);
+    height: var(--size-icon-inline);
+    margin-left: var(--spacing-1);
+    background-color: currentColor;
+    mask: var(--icon-external-link) no-repeat center / contain;
 }
 
 /* Page layout */
@@ -788,11 +802,6 @@ a:focus {
         padding: var(--spacing-0) var(--spacing-0) var(--spacing-0)
             var(--spacing-4);
         margin-left: var(--spacing-0);
-    }
-
-    ul,
-    ol {
-        list-style-position: inside;
     }
 }
 

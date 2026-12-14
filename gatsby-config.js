@@ -38,6 +38,18 @@ module.exports = {
             resolve: `gatsby-transformer-remark`,
             options: {
                 plugins: [
+                    // Renders ```mermaid blocks to inline SVG at build time
+                    {
+                        resolve: `gatsby-remark-mermaid`,
+                        options: {
+                            mermaidConfig: {
+                                theme: `neutral`,
+                            },
+                        },
+                    },
+                    // Local plugin (plugins/): links to other sites open
+                    // in a new tab
+                    `gatsby-remark-external-links`,
                     {
                         resolve: `gatsby-remark-images`,
                         options: {
