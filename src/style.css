@@ -646,6 +646,102 @@ a:focus {
     color: var(--color-text-light);
 }
 
+/* Projects page */
+
+.projects {
+    width: 100%;
+    max-width: var(--maxWidth-wide);
+    margin: 0 auto;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-8) var(--spacing-6);
+}
+
+.project-card {
+    position: relative;
+    min-width: 0;
+}
+
+/* With a writeup, the title link covers the whole card (same pattern as the
+   writings list); the GitHub link below is layered above it and stays separate */
+.project-card h2 a {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+}
+
+.project-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Hovering anywhere on the overlay counts as hovering the title link, but the
+   GitHub link sits above it, so hovering that doesn't underline the title */
+.project-card h2 a:hover,
+.project-card h2 a:focus-visible {
+    text-decoration: underline;
+}
+
+.project-card:has(h2 a:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: var(--spacing-1);
+    border-radius: var(--radius-md);
+}
+
+/* Fixed shape so cards line up whatever the image size; also the
+   placeholder when a project has no image */
+.project-preview {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-placeholder);
+    border-radius: var(--radius-md);
+}
+
+.project-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card h2 {
+    margin: var(--spacing-3) 0 0;
+    font-size: var(--fontSize-2);
+}
+
+/* Secondary text, like the dates on the writings and reading list pages */
+.project-description {
+    margin: var(--spacing-1) 0 0;
+    color: var(--color-text-light);
+    font-size: var(--fontSize-0);
+    line-height: var(--lineHeight-normal);
+}
+
+.project-links {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    list-style: none;
+    padding: 0;
+    margin: var(--spacing-2) 0 0;
+    font-size: var(--fontSize-0);
+}
+
+.project-links li {
+    margin: 0;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
 /* Reading list page */
 
 .reading-list {
@@ -760,6 +856,10 @@ a:focus {
 }
 
 @media (max-width: 52rem) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     /* Stack the homepage intro above the carousel */
     .home-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -806,6 +906,10 @@ a:focus {
 }
 
 @media (max-width: 600px) {
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .book-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--spacing-6) var(--spacing-4);

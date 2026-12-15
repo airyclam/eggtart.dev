@@ -19,7 +19,9 @@ const HomeIntro = () => {
                         <a
                             key={href}
                             href={href}
-                            aria-label={label}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${label} (opens in a new tab)`}
                             title={label}
                         >
                             <Icon aria-hidden="true" />
