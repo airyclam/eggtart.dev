@@ -34,6 +34,14 @@ module.exports = {
                 name: `writings`,
             },
         },
+        // Project preview images, processed by gatsby-plugin-image
+        {
+            resolve: `gatsby-source-filesystem`,
+            options: {
+                path: `${__dirname}/src/images/projects`,
+                name: `projects`,
+            },
+        },
         {
             resolve: `gatsby-transformer-remark`,
             options: {

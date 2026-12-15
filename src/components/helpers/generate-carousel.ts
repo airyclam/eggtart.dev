@@ -271,6 +271,10 @@ export const useCarousel = ({
 const wrapIndex = (index: number, length: number): number =>
     length > 0 ? ((index % length) + length) % length : 0
 
+// Sprite i is `${prefix}${i, zero-padded to 3 digits}.png`, e.g. ./dimsums000.png
+export const carouselImageUrl = (prefix: string, index: number): string =>
+    `${prefix}${String(index).padStart(3, "0")}.png`
+
 const preloadCarouselImages = (
     prefix: string,
     expectedCount: number,
@@ -281,7 +285,7 @@ const preloadCarouselImages = (
 
     for (let i = 0; i < expectedCount; i++) {
         const image = new Image()
-        const src = `${prefix}${String(i).padStart(3, "0")}.png`
+        const src = carouselImageUrl(prefix, i)
 
         image.onload = onLoadSingle
         image.onerror = () => onError(i, src)

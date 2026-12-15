@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CarouselPage, useCarousel } from "./helpers/generate-carousel"
+import {
+    CarouselPage,
+    carouselImageUrl,
+    useCarousel,
+} from "./helpers/generate-carousel"
 
 interface PixelCarouselProps {
     imagePrefix?: string
@@ -13,6 +17,21 @@ const DEFAULT_PAGES: CarouselPage[] = [
     { title: "About Me", url: "/about/" },
 ]
 
+const DEFAULT_IMAGE_PREFIX = "./dimsums"
+
+export const CarouselImagePreloads = () => (
+    <>
+        {DEFAULT_PAGES.map((page, i) => (
+            <link
+                key={page.url}
+                rel="preload"
+                as="image"
+                href={carouselImageUrl(DEFAULT_IMAGE_PREFIX, i)}
+            />
+        ))}
+    </>
+)
+
 const CANVAS_WIDTH = 320
 const CANVAS_HEIGHT = 200
 const RADIUS_X = 105
@@ -24,7 +43,7 @@ const DRAG_SENSITIVITY = 0.006
 const ANIMATION_DURATION = 350
 
 export default function PixelCarousel({
-    imagePrefix = "./dimsums",
+    imagePrefix = DEFAULT_IMAGE_PREFIX,
     pages = DEFAULT_PAGES,
 }: PixelCarouselProps) {
     const canvasRef = React.useRef<HTMLCanvasElement>(null)

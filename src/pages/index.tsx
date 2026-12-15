@@ -2,7 +2,9 @@ import * as React from "react"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import PixelCarousel from "../components/pixel-carousel"
+import PixelCarousel, {
+    CarouselImagePreloads,
+} from "../components/pixel-carousel"
 import HomeIntro from "../components/home-intro"
 import { PageProps } from "gatsby"
 
@@ -24,4 +26,8 @@ export default LandingPage
  *
  * See: https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
  */
-export const Head = () => <Seo />
+export const Head = () => (
+    <Seo>
+        <CarouselImagePreloads />
+    </Seo>
+)
