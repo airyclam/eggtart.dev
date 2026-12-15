@@ -58,6 +58,9 @@ module.exports = {
                     // Local plugin (plugins/): links to other sites open
                     // in a new tab
                     `gatsby-remark-external-links`,
+                    // Local plugin (plugins/): Obsidian's ![[image.png|226]]
+                    // embeds. Must come before gatsby-remark-images
+                    `gatsby-remark-obsidian-images`,
                     {
                         resolve: `gatsby-remark-images`,
                         options: {

@@ -422,6 +422,20 @@ a:focus {
     margin: var(--spacing-0);
 }
 
+/* Captions: a blockquote on the line right after an image */
+.blog-post p:has(.gatsby-resp-image-wrapper):has(+ blockquote) {
+    margin-bottom: var(--spacing-2);
+}
+
+.blog-post p:has(.gatsby-resp-image-wrapper) + blockquote {
+    margin-left: var(--spacing-0);
+    margin-right: var(--spacing-0);
+    padding: var(--spacing-0);
+    border-left: 0;
+    font-size: var(--fontSize-0);
+    text-align: center;
+}
+
 /* Code blocks (class added by gatsby-remark-prismjs) */
 .gatsby-highlight {
     margin-bottom: var(--spacing-8);
